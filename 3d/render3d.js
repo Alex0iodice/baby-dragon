@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs');const [,,bundle,out,spec,W=1080,H=1920,EP=0]=process.argv;
+(async()=>{fs.mkdirSync(out,{recursive:true});const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:+W,height:+H}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()==='error'&&console.log(m.text()));
+await p.setContent('<body></body>');await p.addScriptTag({path:bundle});await p.evaluate(([w,h,e])=>init(w,h,e),[+W,+H,+EP]);
+let l;if(spec.includes(':')){const[a,z,s]=spec.split(':').map(Number);l=[];for(let i=a;i<z;i+=s)l.push([i/30,i])}else l=spec.split(',').map((x,i)=>[+x,i]);const t0=Date.now();
+for(const[t,i]of l){const u=await p.evaluate(t=>{draw(t);return document.querySelector('canvas').toDataURL('image/jpeg',.95)},t);fs.writeFileSync(`${out}/f${String(i).padStart(4,'0')}.jpg`,Buffer.from(u.split(',')[1],'base64'))}console.log('ms/frame',(Date.now()-t0)/l.length);await b.close()})();
