@@ -10,7 +10,7 @@ Tags describe the type, so results can be compared by type. No view numbers here
 | Dec 25 | Baby Dragon Tries to Be Quiet | brother, cat | kitchen night | sneaking | tiptoe |
 | Dec 25 | Baby Dragon Can Finally Fly | brother, bird | sky | flying mishap | balloon |
 | Dec 25 | Baby Dragon vs. His Own Shadow | brother | bedroom | dance | shadow |
-| Dec 26 | Baby Dragon Hugs a Snowman | brother, snow dragon | snow day | sad to happy, melting | finished snowman |
+| Dec 26 | Never Hug a SNOWMAN | brother, snow dragon | snow day | sad to happy, melting | finished snowman |
 | Dec 26 | Mystery Egg (Part 1) | brother, egg | meadow | mystery, series | egg |
 | Dec 26 | The Egg Is Getting AWAY (Part 2) | brother, egg | hills | chase, series | runaway egg |
 | Dec 26 | The Egg HATCHED (Part 3) | brother, sister | meadow | reveal, series | cracking egg |
