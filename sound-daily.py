@@ -1,0 +1,36 @@
+# sound for daily episodes (17+): shares every helper in sound-sisters.py; add `if n==..:` blocks before the tail
+import os
+_s=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sound-sisters.py')).read()
+exec(_s.split('if n==10:')[0])
+def hic(t0,f=1100,g=.5):
+    add(fx,t0,voice([f*.8,f*1.9],.09),g);add(fx,t0+.09,voice([f*1.5,f*.7],.07),g*.6);add(fx,t0+.02,pop(),.5)
+if n==17:
+    bar(0,60,E_,.8,.42);shimmer(.2,.18,6);sB(.3,[520,820,960],.4);giggle(.8,4);sB(1.7,[480,700],.3,.28)
+    hearts(2.9);sB(2.9,[520,620,560],.5,.26);lull(2.4,5.5,.16)
+    add(fx,3.3,nrm(bp(noise(2.8),2500,8000))*np.hanning(int(2.8*R)),.12)
+    for i in range(16):add(fx,3.9+i*.18,drip(500+500*rng.random()),.22)
+    add(fx,4.2,whistle(900,260,2.4),.1);sB(5.6,[500,640],.25,.28);add(fx,6.4,gasp(),.4);sB(6.45,[620,1000],.3,.36);add(fx,6.95,drip(230),.55)
+    for x,k in((8,69),(8.6,65),(9.2,62)):add(mu,x,bell(m(k)),.22)
+    sB(8.2,[560,470,400],.7,.32);sB(9.2,[500,420],.4,.26);add(mu,10.5,bell(m(84),1.),.3);sB(10.55,[480,900],.3,.36)
+    for i in range(16):add(mu,11.3+i*.165,pluck(m(52+i),.18),.28+.015*i)
+    for x in(11.5,12.1,12.7,13.3):add(fx,x,nrm(bp(noise(.5),500,4000))*np.hanning(int(.5*R)),.34);add(fx,x,whistle(400,900,.4),.09)
+    add(fx,14,boom(),.5);add(fx,14,pop(),.8);shimmer(14.0,.24,6);tada(14.05);bar(14.3,65,B[:3],.9,.42);sB(14.2,[560,900,1050],.45,.38);giggle(14.7,4)
+    sB(15.4,[500,600],.25,.26);add(mu,16.1,pluck(m(45),.5),.5);sB(16.2,[460,390],.35,.3);add(fx,17.5,voice([700,1300],.12),.3);add(fx,17.5,pop(),.35);hearts(17.55)
+    shimmer(18.75,.24,6);add(fx,18.8,voice([300,420,380],.5),.34);sB(19.05,[600,1150,1000],.4,.38);tada(19.3)
+if n==18:
+    for i,(a,f) in enumerate(((.3,1000),(1.5,1050),(2.9,1100),(7.2,1150),(11.5,1200))):hic(a,f,.5);boing(a,.3);add(fx,a+.5,drip(280),.35)
+    sB(.5,[520,760],.25,.3);sB(1.65,[560,900],.3,.32);bgiggle(2.1,4);giggle(2.2,3);sB(3.05,[620,1050],.3,.34);sA(3.6,[1200,950],.4,.28);add(mu,3.7,bell(m(84),1.),.26)
+    sneak(4.2,5.2,60);
+    for i in range(6):add(fx,5.35+i*.16,drip(420+60*i),.34)
+    add(mu,6.5,pluck(m(57),.4),.4);add(mu,6.85,pluck(m(57),.4),.3)
+    for i in range(14):add(fx,7.3+i*.09,drip(800+600*rng.random()),.22)
+    bgiggle(7.9,4);add(mu,8.1,bell(m(84),1.),.24);sneak(8.4,9.5,54);add(fx,9.45,whistle(300,700,.7),.13)
+    add(fx,10.25,voice([260,520,480,300],.55,.06,.3),.5);add(fx,10.27,boom(),.35);bgiggle(10.75,5);sB(11.0,[460,400],.3,.28);sB(11.65,[600,900],.25,.3)
+    sB(12.3,[480,640],.3,.28);add(fx,12.95,nrm(bp(noise(.5),500,2500))*np.linspace(0,1,int(.5*R)),.24);add(fx,13.2,whistle(300,1500,1.45),.13)
+    for i in range(9):add(mu,13.2+i*.16,pluck(m(50+i),.18),.26+.025*i)
+    hic(14.7,1300,.7);add(fx,14.72,boom(),1.);boing(14.72,.5);add(fx,14.75,whistle(500,2000,.7),.2);sB(14.8,[700,1200,1100],.6,.36);add(fx,15.5,whistle(2000,500,.72),.18);shimmer(14.8,.16,6)
+    add(fx,16.25,boom(),.7);add(fx,16.25,drip(200),.5)
+    for i in range(5):add(fx,16.4+i*.14,bell(m(91-2*i),.3),.09)
+    bar(17,60,A[:3],1,.4);sA(17.05,[1300,1900,2100],.35);sB(17.15,[560,900],.3);hearts(17.2)
+    hic(18.3,560,.65);boing(18.3,.4);add(fx,18.35,fire(.5),.4);sA(18.55,[1200,1900],.25,.34);bgiggle(19.0,5);hic(19.55,600,.65);add(fx,19.58,fire(.42),.4)
+_t=_s[_s.index('out=(fx'):];exec(_t)
